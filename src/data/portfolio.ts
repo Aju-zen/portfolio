@@ -49,6 +49,9 @@ export interface CertificationItem {
   issuer: string;
 }
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const PORTFOLIO_DATA = {
   profile: {
     brandName: 'AJAY R',
@@ -64,8 +67,8 @@ export const PORTFOLIO_DATA = {
     identity: 'Full-Stack Developer | Freelancer | AI Systems Enthusiast | Creative Editor',
     footerIdentity: 'Full-Stack Developer | Freelancer | Creative Developer',
     availability: 'Available for freelance & roles',
-    portraitPath: '/images/Portrait1.png',
-    resumePath: '/resume/Ajay_R_Resume.pdf',
+    portraitPath: assetUrl('images/Portrait1.png'),
+    resumePath: assetUrl('resume/Ajay_R_Resume.pdf'),
     resumeFileName: 'Ajay_R_Resume.pdf',
   },
 
@@ -119,7 +122,7 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ['React', 'Supabase', 'Cloudinary'],
       visualKey: 'fittracker',
-      screenshotPath: '/images/projects/Zen%20Trackr.png',
+      screenshotPath: assetUrl('images/projects/Zen%20Trackr.png'),
       liveUrl: 'https://vercel.com/aju-zen/zen-trackr',
       statusNote: 'Source code private — walkthrough available on request',
       featured: true,
@@ -204,7 +207,7 @@ export const PORTFOLIO_DATA = {
         'Responsive design & Cloudflare deployment',
       ],
       websiteUrl: 'https://snehawirenetting.in',
-      screenshotPath: '/images/projects/SnehaWireNettingWebsite.png',
+      screenshotPath: assetUrl('images/projects/SnehaWireNettingWebsite.png'),
       visualKey: 'sneha',
       deploymentNote: 'Live commercial deployment',
     },
@@ -222,7 +225,7 @@ export const PORTFOLIO_DATA = {
         'Workout progress tracking & dashboards',
       ],
       websiteUrl: 'https://zen-attedance-matrxden.vercel.app/checkin',
-      screenshotPath: '/images/projects/Zen%20Attendance%20Tracker.png',
+      screenshotPath: assetUrl('images/projects/Zen%20Attendance%20Tracker.png'),
       visualKey: 'gym',
       deploymentNote: 'Live commercial deployment',
     },
