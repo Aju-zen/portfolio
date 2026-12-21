@@ -1,6 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, Maximize2, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  Maximize2,
+  X,
+} from 'lucide-react';
 
 type VisualKey = 'fittracker' | 'jobconnect' | 'phishguard' | 'showalert' | 'sneha' | 'gym';
 
@@ -8,28 +15,64 @@ interface ProjectVisualProps {
   visualKey: VisualKey;
   title: string;
   screenshotPath?: string;
+  galleryImages?: readonly string[];
+  galleryLabel?: string;
   domainLabel?: string;
   websiteUrl?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export function ProjectVisual({
   visualKey,
   title,
   screenshotPath,
+  galleryImages,
+  galleryLabel,
   domainLabel,
   websiteUrl,
+  open,
+  onOpenChange,
 }: ProjectVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [galleryMode, setGalleryMode] = useState<'grid' | 'single'>('grid');
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const isControlled = open !== undefined;
+  const lightboxOpen = isControlled ? open : internalOpen;
+  const hasGallery = Boolean(galleryImages && galleryImages.length > 0);
+
+  const setLightboxOpen = useCallback(
+    (next: boolean) => {
+      if (next) {
+        setGalleryMode('grid');
+        setActiveIndex(0);
+      }
+      if (!isControlled) {
+        setInternalOpen(next);
+      }
+      onOpenChange?.(next);
+    },
+    [isControlled, onOpenChange]
+  );
 
   useEffect(() => {
     if (!lightboxOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setLightboxOpen(false);
+      if (event.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (hasGallery && galleryImages && galleryMode === 'single') {
+        if (event.key === 'ArrowRight') {
+          setActiveIndex((prev) => (prev + 1) % galleryImages.length);
+        } else if (event.key === 'ArrowLeft') {
+          setActiveIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxOpen]);
+  }, [lightboxOpen, hasGallery, galleryImages, galleryMode, setLightboxOpen]);
 
   if (screenshotPath && !imgFailed) {
     return (
@@ -44,7 +87,11 @@ export function ProjectVisual({
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            aria-label={`Inspect ${title} interface preview`}
+            aria-label={
+              hasGallery
+                ? `Open ${title} ${galleryLabel ?? 'gallery'}`
+                : `Inspect ${title} interface preview`
+            }
             className="group/preview relative block w-full cursor-zoom-in overflow-hidden border border-white/15 bg-[#13151B] text-left shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             {/* Minimal architectural browser chrome */}
@@ -60,8 +107,17 @@ export function ProjectVisual({
               </span>
 
               <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-accent transition-colors group-hover/preview:text-[#F4F3EF]">
-                <Maximize2 className="h-2.5 w-2.5" aria-hidden="true" />
-                <span className="hidden sm:inline">EXPAND</span>
+                {hasGallery && galleryImages ? (
+                  <>
+                    <LayoutGrid className="h-2.5 w-2.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">GALLERY ({galleryImages.length})</span>
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="h-2.5 w-2.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">EXPAND</span>
+                  </>
+                )}
               </span>
             </div>
 
@@ -83,12 +139,16 @@ export function ProjectVisual({
             <div
               role="dialog"
               aria-modal="true"
-              aria-label={`${title} full interface preview`}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
+              aria-label={
+                hasGallery
+                  ? `${title} ${galleryLabel ?? 'gallery'}`
+                  : `${title} full interface preview`
+              }
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
               onClick={() => setLightboxOpen(false)}
             >
               <div
-                className="w-full max-w-5xl overflow-hidden border border-white/15 bg-[#13151B] shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
+                className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-white/15 bg-[#13151B] shadow-[0_24px_80px_rgba(0,0,0,0.8)]"
                 onClick={(event) => event.stopPropagation()}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#17191F] px-4 py-3 sm:px-5">
@@ -100,8 +160,15 @@ export function ProjectVisual({
                     </div>
                     <span className="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F3EF]">
                       {title}
+                      {hasGallery && galleryLabel ? ` — ${galleryLabel}` : ''}
                     </span>
-                    {domainLabel ? (
+                    {hasGallery && galleryImages ? (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                        {galleryMode === 'grid'
+                          ? `${galleryImages.length} SCREENS`
+                          : `0${activeIndex + 1} / 0${galleryImages.length}`}
+                      </span>
+                    ) : domainLabel ? (
                       <span className="hidden truncate font-mono text-[10px] uppercase tracking-[0.14em] text-[#A5A7B0] md:inline">
                         — {domainLabel}
                       </span>
@@ -109,6 +176,17 @@ export function ProjectVisual({
                   </div>
 
                   <div className="flex items-center gap-2.5">
+                    {hasGallery && galleryMode === 'single' ? (
+                      <button
+                        type="button"
+                        onClick={() => setGalleryMode('grid')}
+                        className="inline-flex items-center gap-1.5 border border-white/15 bg-[#101114] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F4F3EF] transition-colors hover:border-accent hover:text-accent"
+                      >
+                        <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>All Screens</span>
+                      </button>
+                    ) : null}
+
                     {websiteUrl ? (
                       <a
                         href={websiteUrl}
@@ -132,13 +210,104 @@ export function ProjectVisual({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center bg-[#101114] p-2 sm:p-4">
-                  <img
-                    src={screenshotPath}
-                    alt={`${title} website interface full preview`}
-                    className="max-h-[78vh] w-auto max-w-full object-contain"
-                  />
-                </div>
+                {hasGallery && galleryImages ? (
+                  galleryMode === 'grid' ? (
+                    <div className="overflow-y-auto bg-[#101114] p-4 sm:p-6">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {galleryImages.map((imgSrc, idx) => (
+                          <button
+                            key={imgSrc}
+                            type="button"
+                            onClick={() => {
+                              setActiveIndex(idx);
+                              setGalleryMode('single');
+                            }}
+                            className="group/thumb flex flex-col overflow-hidden border border-white/15 bg-[#17191F] text-left transition-all hover:-translate-y-0.5 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+                          >
+                            <div className="flex items-center justify-between border-b border-white/10 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+                              <span className="text-accent">0{idx + 1}</span>
+                              <span className="text-[#A5A7B0] transition-colors group-hover/thumb:text-[#F4F3EF]">
+                                VIEW
+                              </span>
+                            </div>
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#101114]">
+                              <img
+                                src={imgSrc}
+                                alt={`${title} ${galleryLabel ?? 'dashboard'} screenshot ${idx + 1}`}
+                                loading="lazy"
+                                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-[1.03]"
+                              />
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-1 flex-col overflow-hidden bg-[#101114]">
+                      <div className="relative flex flex-1 items-center justify-center overflow-hidden p-3 sm:p-5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveIndex(
+                              (prev) => (prev - 1 + galleryImages.length) % galleryImages.length
+                            )
+                          }
+                          aria-label="Previous screenshot"
+                          className="absolute left-3 z-10 flex h-10 w-10 items-center justify-center border border-white/20 bg-[#17191F]/90 text-[#F4F3EF] transition-colors hover:border-accent hover:text-accent sm:left-5"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+
+                        <img
+                          src={galleryImages[activeIndex]}
+                          alt={`${title} ${galleryLabel ?? 'dashboard'} screenshot ${activeIndex + 1}`}
+                          className="max-h-[62vh] w-auto max-w-full object-contain"
+                        />
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveIndex((prev) => (prev + 1) % galleryImages.length)
+                          }
+                          aria-label="Next screenshot"
+                          className="absolute right-3 z-10 flex h-10 w-10 items-center justify-center border border-white/20 bg-[#17191F]/90 text-[#F4F3EF] transition-colors hover:border-accent hover:text-accent sm:right-5"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-2 overflow-x-auto border-t border-white/10 bg-[#17191F] px-4 py-3">
+                        {galleryImages.map((imgSrc, idx) => (
+                          <button
+                            key={imgSrc}
+                            type="button"
+                            onClick={() => setActiveIndex(idx)}
+                            aria-label={`View screenshot ${idx + 1}`}
+                            className={`relative h-14 w-24 shrink-0 overflow-hidden border transition-all ${
+                              idx === activeIndex
+                                ? 'border-accent ring-1 ring-accent'
+                                : 'border-white/15 opacity-60 hover:opacity-100'
+                            }`}
+                          >
+                            <img
+                              src={imgSrc}
+                              alt=""
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                ) : (
+                  <div className="flex items-center justify-center bg-[#101114] p-2 sm:p-4">
+                    <img
+                      src={screenshotPath}
+                      alt={`${title} website interface full preview`}
+                      className="max-h-[78vh] w-auto max-w-full object-contain"
+                    />
+                  </div>
+                )}
               </div>
             </div>,
             document.body

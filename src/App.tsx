@@ -2,20 +2,21 @@ import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { CertificationRow } from './components/CertificationRow';
 import { ClientWorkCard } from './components/ClientWorkCard';
+import { ConceptAFileFolders } from './components/ConceptAFileFolders';
+import { ConceptBPlayingCards } from './components/ConceptBPlayingCards';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { RevealBlock } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
-import { ProjectCard } from './components/ProjectCard';
 import { SectionHeading } from './components/SectionHeading';
 import { SkillCategoryCard } from './components/SkillCategoryCard';
 import { PORTFOLIO_DATA } from './data/portfolio';
+import { getComparisonProjects } from './data/projectComparison';
 
 export function App() {
   const {
     personalProjectsSection,
-    personalProjects,
     clientProjectsSection,
     clientProjects,
     skillsSection,
@@ -23,6 +24,8 @@ export function App() {
     certificationsSection,
     certifications,
   } = PORTFOLIO_DATA;
+
+  const comparisonProjects = getComparisonProjects();
 
   // Bento layout spans for the 7 skill categories on lg+ (12-column grid)
   const skillBentoSpans = [
@@ -97,11 +100,24 @@ export function App() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                {personalProjects.map((project, idx) => (
-                  <ProjectCard key={project.id} project={project} index={idx} />
-                ))}
+              {/* CONCEPT A — Physical File Folders */}
+              <ConceptAFileFolders projects={comparisonProjects} />
+
+              {/* Clear Visual Divider Between Temporary Comparison Concepts */}
+              <div
+                role="separator"
+                aria-label="Divider between Concept A and Concept B"
+                className="my-16 flex items-center gap-4 sm:my-20 lg:my-24"
+              >
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-white/20" />
+                <span className="border border-white/15 bg-[#17191F] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A5A7B0]">
+                  DESIGN COMPARISON · A vs B
+                </span>
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/20 to-white/20" />
               </div>
+
+              {/* CONCEPT B — Collectible Playing Cards */}
+              <ConceptBPlayingCards projects={comparisonProjects} />
             </div>
           </section>
 

@@ -30,6 +30,9 @@ export interface ClientProject {
   features: string[];
   websiteUrl?: string;
   screenshotPath?: string;
+  galleryImages?: readonly string[];
+  galleryLabel?: string;
+  previewHint?: string;
   visualKey: 'sneha' | 'gym';
   deploymentNote: string;
 }
@@ -204,6 +207,18 @@ export const PORTFOLIO_DATA = {
       ],
       websiteUrl: 'https://snehawirenetting.in',
       screenshotPath: assetUrl('images/projects/SnehaWireNettingIndustries.png'),
+      galleryLabel: 'Admin Dashboard',
+      previewHint: 'Click to view admin dashboard',
+      galleryImages: [
+        assetUrl('images/projects/SnehaWireNetttingss(1).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(2).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(3).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(4).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(5).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(6).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(7).png'),
+        assetUrl('images/projects/SnehaWireNetttingss(8).png'),
+      ],
       visualKey: 'sneha',
       deploymentNote: 'Live commercial deployment',
     },

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import type { ClientProject } from '../data/portfolio';
 import { RevealBlock } from './MotionPrimitives';
@@ -9,6 +10,8 @@ interface ClientWorkCardProps {
 }
 
 export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProps) {
+  const [previewOpen, setPreviewOpen] = useState(false);
+
   return (
     <RevealBlock>
       <article className="group border border-white/10 bg-[#17191F] transition-colors duration-300 hover:border-accent/40">
@@ -31,7 +34,11 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
                 visualKey={project.visualKey}
                 title={project.title}
                 screenshotPath={project.screenshotPath}
+                galleryImages={project.galleryImages}
+                galleryLabel={project.galleryLabel}
                 websiteUrl={project.websiteUrl}
+                open={previewOpen}
+                onOpenChange={setPreviewOpen}
                 domainLabel={
                   project.websiteUrl
                     ? project.websiteUrl.replace(/^https?:\/\//, '').toUpperCase()
@@ -43,7 +50,13 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
             {/* Stage footer */}
             <div className="flex items-center justify-between border-t border-white/10 bg-[#13151B]/85 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0] sm:px-6">
               <span>COMMERCIAL ENGAGEMENT</span>
-              <span className="text-[#F4F3EF]/75">CLICK PREVIEW TO EXPAND</span>
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(true)}
+                className="cursor-pointer uppercase text-accent transition-colors hover:text-[#F4F3EF]"
+              >
+                {project.previewHint ?? 'CLICK PREVIEW TO EXPAND'}
+              </button>
             </div>
           </div>
 
