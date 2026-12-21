@@ -233,9 +233,10 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
 
   return (
     <div className="relative">
-      <div className="mb-6 flex items-center justify-end">
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0]">
-          SELECT ANY CARD TO PULL OUT &amp; VIEW FULL PROJECT
+      <div className="mb-7 flex items-center justify-center">
+        <span className="inline-flex items-center gap-2.5 border border-accent/55 bg-accent/15 px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#F4F3EF] shadow-[0_0_20px_color-mix(in_srgb,var(--color-accent)_20%,transparent)] sm:text-sm">
+          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+          <span>Choose a card to view full project</span>
         </span>
       </div>
 
