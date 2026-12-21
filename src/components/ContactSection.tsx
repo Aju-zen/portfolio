@@ -118,7 +118,7 @@ export function ContactSection() {
                   <div className="flex items-center gap-3">
                     <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
                     <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
-                      WHATSAPP
+                      WHATSAPP USERNAME
                     </span>
                   </div>
                   <span className="font-mono text-base text-[#F4F3EF]">
