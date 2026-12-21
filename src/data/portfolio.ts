@@ -203,7 +203,7 @@ export const PORTFOLIO_DATA = {
         'Responsive design & Cloudflare deployment',
       ],
       websiteUrl: 'https://snehawirenetting.in',
-      screenshotPath: assetUrl('images/projects/SnehaWireNettingWebsite.png'),
+      screenshotPath: assetUrl('images/projects/SnehaWireNettingIndustries.png'),
       visualKey: 'sneha',
       deploymentNote: 'Live commercial deployment',
     },

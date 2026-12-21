@@ -10,7 +10,6 @@ import { Navbar } from './components/Navbar';
 import { ProjectCard } from './components/ProjectCard';
 import { SectionHeading } from './components/SectionHeading';
 import { SkillCategoryCard } from './components/SkillCategoryCard';
-import { TempAccentPicker } from './components/TempAccentPicker';
 import { PORTFOLIO_DATA } from './data/portfolio';
 
 export function App() {
@@ -169,7 +168,6 @@ export function App() {
         </main>
 
         <Footer />
-        <TempAccentPicker />
       </div>
     </MotionConfig>
   );
