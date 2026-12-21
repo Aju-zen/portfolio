@@ -245,14 +245,13 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
           const theme = CARD_THEMES[project.visualKey];
           const isPulling = pullingIndex === idx;
           const zClass = isPulling ? 'z-40' : BASE_Z_CLASSES[idx % BASE_Z_CLASSES.length];
-          const isLast = idx === projects.length - 1;
 
           return (
             <div
               key={project.id}
-              className={`relative h-[175px] w-[102px] shrink-0 transition-all duration-300 ease-out min-[375px]:h-[195px] min-[375px]:w-[115px] sm:h-[250px] sm:w-[175px] md:w-[210px] lg:h-auto lg:w-[270px] xl:w-[320px] ${
+              className={`relative h-[245px] w-[120px] shrink-0 transition-all duration-300 ease-out min-[375px]:h-[275px] min-[375px]:w-[140px] min-[425px]:w-[155px] sm:h-[325px] sm:w-[200px] md:h-[350px] md:w-[225px] lg:h-auto lg:w-[270px] xl:w-[320px] ${
                 idx > 0
-                  ? '-ml-[44px] min-[375px]:-ml-[42px] sm:-ml-[52px] md:-ml-[56px] lg:-ml-14 xl:-ml-10'
+                  ? '-ml-[68px] min-[375px]:-ml-[76px] min-[425px]:-ml-[80px] sm:-ml-[82px] md:-ml-[80px] lg:-ml-14 xl:-ml-10'
                   : ''
               } ${zClass} ${theme.offsetClass} ${theme.tiltClass} hover:z-30 hover:-translate-y-6 hover:rotate-0 hover:scale-[1.03] ${
                 isPulling ? '-translate-y-10 rotate-0 scale-[1.06]' : ''
@@ -279,20 +278,16 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
                   className="relative flex flex-1 flex-col justify-between rounded-lg border p-2 sm:rounded-xl sm:p-3 lg:p-4"
                   style={{ borderColor: `${theme.accentHex}38` }}
                 >
-                  {/* Mobile / Tablet Compact Stack View: Number & Title Only */}
-                  <div
-                    className={`flex h-full flex-col justify-between lg:hidden ${
-                      isLast ? '' : 'pr-[40px] min-[375px]:pr-[38px] sm:pr-[48px] md:pr-[52px]'
-                    }`}
-                  >
+                  {/* Mobile / Tablet Compact Stack View: Number & Vertical Title Only */}
+                  <div className="flex h-full w-[34px] flex-col items-center justify-between py-1 min-[375px]:w-[44px] min-[425px]:w-[52px] sm:w-[88px] lg:hidden">
                     <span
-                      className="font-display text-xl font-bold leading-none tracking-tight sm:text-2xl"
+                      className="font-display text-lg font-bold leading-none tracking-tight min-[375px]:text-xl sm:text-2xl"
                       style={{ color: theme.accentHex }}
                     >
                       {project.indexLabel}
                     </span>
 
-                    <span className="font-display text-[10px] font-bold leading-tight tracking-tight text-[#F4F3EF] min-[375px]:text-[10.5px] sm:text-sm md:text-base">
+                    <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap font-display text-sm font-bold tracking-wide text-[#F4F3EF] min-[375px]:text-base sm:text-lg">
                       {project.shortTitle}
                     </span>
                   </div>
