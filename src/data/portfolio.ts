@@ -237,8 +237,8 @@ export const PORTFOLIO_DATA = {
       ],
       websiteUrl: 'https://zen-attedance-matrxden.vercel.app/checkin',
       screenshotPath: assetUrl('images/projects/Zen%20Attendance%20Tracker.png'),
-      galleryLabel: 'App Gallery',
-      previewHint: 'Click to view gallery',
+      galleryLabel: 'Admin Dashboard',
+      previewHint: 'Click to view admin dashboard',
       galleryImages: [
         assetUrl('images/projects/ZenAttendance%20(5).png'),
         assetUrl('images/projects/ZenAttendance%20(4).png'),
