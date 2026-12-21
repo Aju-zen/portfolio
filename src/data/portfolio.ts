@@ -208,7 +208,7 @@ export const PORTFOLIO_DATA = {
       websiteUrl: 'https://snehawirenetting.in',
       screenshotPath: assetUrl('images/projects/SnehaWireNettingIndustries.png'),
       galleryLabel: 'Admin Dashboard',
-      previewHint: 'Click to view admin dashboard',
+      previewHint: 'Click here to view admin dashboard',
       galleryImages: [
         assetUrl('images/projects/SnehaWireNetttingss(8).png'),
         assetUrl('images/projects/SnehaWireNetttingss(7).png'),
@@ -238,7 +238,7 @@ export const PORTFOLIO_DATA = {
       websiteUrl: 'https://zen-attedance-matrxden.vercel.app/checkin',
       screenshotPath: assetUrl('images/projects/Zen%20Attendance%20Tracker.png'),
       galleryLabel: 'Admin Dashboard',
-      previewHint: 'Click to view admin dashboard',
+      previewHint: 'Click here to view admin dashboard',
       galleryImages: [
         assetUrl('images/projects/ZenAttendance%20(5).png'),
         assetUrl('images/projects/ZenAttendance%20(4).png'),

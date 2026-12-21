@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, Lock } from 'lucide-react';
 import type { ClientProject } from '../data/portfolio';
 import { RevealBlock } from './MotionPrimitives';
 import { ProjectVisual } from './ProjectVisual';
@@ -48,14 +48,15 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
             </div>
 
             {/* Stage footer */}
-            <div className="flex items-center justify-between border-t border-white/10 bg-[#13151B]/85 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0] sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#13151B]/85 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0] sm:px-6">
               <span>COMMERCIAL ENGAGEMENT</span>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="cursor-pointer uppercase text-accent transition-colors hover:text-[#F4F3EF]"
+                className="inline-flex cursor-pointer items-center gap-2 border border-accent bg-accent/15 px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4F3EF] shadow-[0_0_20px_color-mix(in_srgb,var(--color-accent)_22%,transparent)] transition-all hover:bg-accent hover:text-[#101114] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                {project.previewHint ?? 'CLICK PREVIEW TO EXPAND'}
+                <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-current" aria-hidden="true" />
+                <span>{project.previewHint ?? 'CLICK PREVIEW TO EXPAND'}</span>
               </button>
             </div>
           </div>
