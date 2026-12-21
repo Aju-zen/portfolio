@@ -37,7 +37,7 @@ export function ProjectVisual({
         <div className="relative mx-auto w-full max-w-[520px]">
           {/* Offset architectural accent border echoing the Hero portrait frame */}
           <div
-            className="pointer-events-none absolute -top-2.5 -right-2.5 hidden h-full w-full border border-[#8C9CFF]/30 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block"
+            className="pointer-events-none absolute -top-2.5 -right-2.5 hidden h-full w-full border border-accent/30 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block"
             aria-hidden="true"
           />
 
@@ -45,21 +45,21 @@ export function ProjectVisual({
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label={`Inspect ${title} interface preview`}
-            className="group/preview relative block w-full cursor-zoom-in overflow-hidden border border-white/15 bg-[#13151B] text-left shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8C9CFF]/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C9CFF]"
+            className="group/preview relative block w-full cursor-zoom-in overflow-hidden border border-white/15 bg-[#13151B] text-left shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             {/* Minimal architectural browser chrome */}
             <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#17191F] px-3 py-2">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
                 <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8C9CFF]/80" />
+                <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
               </div>
 
               <span className="truncate font-mono text-[9px] uppercase tracking-[0.14em] text-[#A5A7B0]">
                 {domainLabel ?? title.toUpperCase()}
               </span>
 
-              <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#8C9CFF] transition-colors group-hover/preview:text-[#F4F3EF]">
+              <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-accent transition-colors group-hover/preview:text-[#F4F3EF]">
                 <Maximize2 className="h-2.5 w-2.5" aria-hidden="true" />
                 <span className="hidden sm:inline">EXPAND</span>
               </span>
@@ -96,7 +96,7 @@ export function ProjectVisual({
                     <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
                       <span className="h-2 w-2 rounded-full bg-white/25" />
                       <span className="h-2 w-2 rounded-full bg-white/25" />
-                      <span className="h-2 w-2 rounded-full bg-[#8C9CFF]" />
+                      <span className="h-2 w-2 rounded-full bg-accent" />
                     </div>
                     <span className="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F3EF]">
                       {title}
@@ -114,7 +114,7 @@ export function ProjectVisual({
                         href={websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-[#F4F3EF] px-3 py-1.5 font-display text-xs font-semibold text-[#101114] transition-colors hover:bg-[#8C9CFF]"
+                        className="inline-flex items-center gap-1.5 bg-[#F4F3EF] px-3 py-1.5 font-display text-xs font-semibold text-[#101114] transition-colors hover:bg-accent"
                       >
                         <span>Visit Live Site</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -169,7 +169,7 @@ export function ProjectVisual({
           <line x1="36" y1="54" x2="36" y2="196" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
           <polyline
             fill="none"
-            stroke="#8C9CFF"
+            stroke="var(--color-accent)"
             strokeWidth="2"
             points="44,174 88,162 132,166 176,138 220,126 264,104 308,92 356,68"
           />
@@ -182,15 +182,16 @@ export function ProjectVisual({
                   y1={ys[idx]}
                   x2={x}
                   y2="196"
-                  stroke="rgba(140,156,255,0.22)"
+                  stroke="var(--color-accent)"
+                  strokeOpacity={0.22}
                   strokeDasharray="3 3"
                 />
                 <circle
                   cx={x}
                   cy={ys[idx]}
                   r={idx === 7 ? 4.5 : 3}
-                  fill={idx === 7 ? '#8C9CFF' : '#101114'}
-                  stroke="#8C9CFF"
+                  fill={idx === 7 ? 'var(--color-accent)' : '#101114'}
+                  stroke="var(--color-accent)"
                   strokeWidth="1.5"
                 />
               </g>
@@ -224,17 +225,17 @@ export function ProjectVisual({
                   i === 1 ? 108 : 76 + ((i + 1) % 4) * 32
                 }`}
                 fill="none"
-                stroke={i === 1 ? '#8C9CFF' : 'rgba(255,255,255,0.18)'}
+                stroke={i === 1 ? 'var(--color-accent)' : 'rgba(255,255,255,0.18)'}
                 strokeWidth={i === 1 ? '2' : '1'}
               />
             </g>
           ))}
-          <circle cx="200" cy="125" r="22" fill="#101114" stroke="#8C9CFF" strokeWidth="1.5" />
+          <circle cx="200" cy="125" r="22" fill="#101114" stroke="var(--color-accent)" strokeWidth="1.5" />
           <text
             x="200"
             y="129"
             textAnchor="middle"
-            fill="#8C9CFF"
+            fill="var(--color-accent)"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
             letterSpacing="1"
@@ -248,14 +249,14 @@ export function ProjectVisual({
         <svg viewBox="0 0 400 250" className="relative h-full w-full">
           {/* URL Inspection & Risk Boundary Geometry */}
           <rect x="44" y="56" width="312" height="36" fill="#17191F" stroke="rgba(255,255,255,0.16)" />
-          <circle cx="62" cy="74" r="4" fill="#8C9CFF" />
+          <circle cx="62" cy="74" r="4" fill="var(--color-accent)" />
           <line x1="78" y1="74" x2="262" y2="74" stroke="rgba(244,243,239,0.45)" strokeWidth="1.5" />
-          <rect x="292" y="65" width="52" height="18" fill="rgba(140,156,255,0.16)" stroke="#8C9CFF" />
+          <rect x="292" y="65" width="52" height="18" fill="var(--color-accent)" fillOpacity={0.16} stroke="var(--color-accent)" />
           <text
             x="318"
             y="77"
             textAnchor="middle"
-            fill="#8C9CFF"
+            fill="var(--color-accent)"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
           >
@@ -264,7 +265,7 @@ export function ProjectVisual({
           <polygon
             points="200,114 242,132 242,170 200,200 158,170 158,132"
             fill="#17191F"
-            stroke="#8C9CFF"
+            stroke="var(--color-accent)"
             strokeWidth="1.5"
           />
           <polyline
@@ -282,10 +283,10 @@ export function ProjectVisual({
         <svg viewBox="0 0 400 250" className="relative h-full w-full">
           {/* Polling Watcher -> Trigger -> Telegram Dispatch */}
           <rect x="44" y="96" width="84" height="56" fill="#17191F" stroke="rgba(255,255,255,0.16)" />
-          <rect x="158" y="96" width="84" height="56" fill="#17191F" stroke="#8C9CFF" />
+          <rect x="158" y="96" width="84" height="56" fill="#17191F" stroke="var(--color-accent)" />
           <rect x="272" y="96" width="84" height="56" fill="#17191F" stroke="rgba(255,255,255,0.16)" />
-          <line x1="128" y1="124" x2="158" y2="124" stroke="#8C9CFF" strokeWidth="1.5" />
-          <line x1="242" y1="124" x2="272" y2="124" stroke="#8C9CFF" strokeWidth="1.5" />
+          <line x1="128" y1="124" x2="158" y2="124" stroke="var(--color-accent)" strokeWidth="1.5" />
+          <line x1="242" y1="124" x2="272" y2="124" stroke="var(--color-accent)" strokeWidth="1.5" />
           <text
             x="86"
             y="128"
@@ -300,7 +301,7 @@ export function ProjectVisual({
             x="200"
             y="128"
             textAnchor="middle"
-            fill="#8C9CFF"
+            fill="var(--color-accent)"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
           >
@@ -326,7 +327,7 @@ export function ProjectVisual({
           <line x1="28" y1="54" x2="372" y2="54" stroke="rgba(255,255,255,0.12)" />
           <circle cx="44" cy="40" r="3" fill="rgba(255,255,255,0.28)" />
           <circle cx="56" cy="40" r="3" fill="rgba(255,255,255,0.28)" />
-          <circle cx="68" cy="40" r="3" fill="#8C9CFF" />
+          <circle cx="68" cy="40" r="3" fill="var(--color-accent)" />
           <text
             x="200"
             y="43"
@@ -340,14 +341,14 @@ export function ProjectVisual({
           </text>
           {/* Catalogue wireframe blocks */}
           <rect x="48" y="72" width="136" height="62" fill="#101114" stroke="rgba(255,255,255,0.14)" />
-          <line x1="48" y1="72" x2="184" y2="134" stroke="rgba(140,156,255,0.25)" />
-          <line x1="184" y1="72" x2="48" y2="134" stroke="rgba(140,156,255,0.25)" />
+          <line x1="48" y1="72" x2="184" y2="134" stroke="var(--color-accent)" strokeOpacity={0.25} />
+          <line x1="184" y1="72" x2="48" y2="134" stroke="var(--color-accent)" strokeOpacity={0.25} />
           <rect x="200" y="72" width="152" height="12" fill="rgba(244,243,239,0.25)" />
           <rect x="200" y="94" width="118" height="8" fill="rgba(165,167,176,0.2)" />
           <rect x="200" y="110" width="96" height="8" fill="rgba(165,167,176,0.2)" />
           <rect x="48" y="152" width="94" height="52" fill="#101114" stroke="rgba(255,255,255,0.1)" />
           <rect x="153" y="152" width="94" height="52" fill="#101114" stroke="rgba(255,255,255,0.1)" />
-          <rect x="258" y="152" width="94" height="52" fill="#101114" stroke="#8C9CFF" strokeOpacity="0.45" />
+          <rect x="258" y="152" width="94" height="52" fill="#101114" stroke="var(--color-accent)" strokeOpacity="0.45" />
         </svg>
       )}
 
@@ -368,7 +369,7 @@ export function ProjectVisual({
             cy="125"
             r="46"
             fill="none"
-            stroke="#8C9CFF"
+            stroke="var(--color-accent)"
             strokeWidth="8"
             strokeDasharray="216 289"
             transform="rotate(-90 126 125)"
@@ -393,8 +394,9 @@ export function ProjectVisual({
                 y={80 + row * 28}
                 width="20"
                 height="20"
-                fill={(col + row) % 3 === 0 ? 'rgba(140,156,255,0.35)' : '#101114'}
-                stroke={(col + row) % 3 === 0 ? '#8C9CFF' : 'rgba(255,255,255,0.14)'}
+                fill={(col + row) % 3 === 0 ? 'var(--color-accent)' : '#101114'}
+                fillOpacity={(col + row) % 3 === 0 ? 0.35 : 1}
+                stroke={(col + row) % 3 === 0 ? 'var(--color-accent)' : 'rgba(255,255,255,0.14)'}
               />
             ))
           )}

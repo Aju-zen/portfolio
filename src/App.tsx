@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 import { ProjectCard } from './components/ProjectCard';
 import { SectionHeading } from './components/SectionHeading';
 import { SkillCategoryCard } from './components/SkillCategoryCard';
+import { TempAccentPicker } from './components/TempAccentPicker';
 import { PORTFOLIO_DATA } from './data/portfolio';
 
 export function App() {
@@ -40,7 +41,7 @@ export function App() {
       <div className="min-h-screen bg-[#101114] text-[#F4F3EF]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#8C9CFF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-[#101114]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-[#101114]"
         >
           Skip to main content
         </a>
@@ -168,6 +169,7 @@ export function App() {
         </main>
 
         <Footer />
+        <TempAccentPicker />
       </div>
     </MotionConfig>
   );

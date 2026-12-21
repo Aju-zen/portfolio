@@ -11,7 +11,7 @@ interface ClientWorkCardProps {
 export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProps) {
   return (
     <RevealBlock>
-      <article className="group border border-white/10 bg-[#17191F] transition-colors duration-300 hover:border-[#8C9CFF]/40">
+      <article className="group border border-white/10 bg-[#17191F] transition-colors duration-300 hover:border-accent/40">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Architectural Studio Stage Pane */}
           <div
@@ -22,7 +22,7 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
             {/* Stage registration header */}
             <div className="flex items-center justify-between px-5 pt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A5A7B0] sm:px-6">
               <span>FIG. {project.number} — WEB INTERFACE</span>
-              <span className="text-[#8C9CFF]">CLIENT / {project.number}</span>
+              <span className="text-accent">CLIENT / {project.number}</span>
             </div>
 
             {/* Centered offset-framed browser preview sized naturally without cropping */}
@@ -55,7 +55,7 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
           >
             <div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 font-mono text-[11px] uppercase tracking-[0.18em]">
-                <span className="text-[#8C9CFF]">{project.category}</span>
+                <span className="text-accent">{project.category}</span>
                 <span className="text-[#A5A7B0]">{project.deploymentNote}</span>
               </div>
 
@@ -79,7 +79,7 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
                       className="flex items-start gap-2.5 text-sm leading-snug text-[#F4F3EF]/90"
                     >
                       <span
-                        className="mt-2 h-1 w-1 shrink-0 bg-[#8C9CFF]"
+                        className="mt-2 h-1 w-1 shrink-0 bg-accent"
                         aria-hidden="true"
                       />
                       <span>{feature}</span>
@@ -95,14 +95,14 @@ export function ClientWorkCard({ project, reversed = false }: ClientWorkCardProp
                   href={project.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4F3EF] px-4 py-2 font-display text-sm font-semibold text-[#101114] transition-colors hover:bg-[#8C9CFF]"
+                  className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4F3EF] px-4 py-2 font-display text-sm font-semibold text-[#101114] transition-colors hover:bg-accent"
                 >
                   <span>Visit Live Website</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (
                 <span className="inline-flex items-center gap-2 border border-white/10 bg-[#1D2028] px-3.5 py-2 font-mono text-xs text-[#A5A7B0]">
-                  <Lock className="h-3.5 w-3.5 text-[#8C9CFF]" aria-hidden="true" />
+                  <Lock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   <span>Private Client Deployment</span>
                 </span>
               )}

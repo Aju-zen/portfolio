@@ -24,12 +24,12 @@ export function SectionHeading({
           {eyebrow && (
             <RevealBlock>
               {eyebrowProminent ? (
-                <p className="mb-3 inline-flex items-center gap-2.5 border border-[#8C9CFF]/45 bg-[#8C9CFF]/12 px-3 py-1.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-[#F4F3EF] sm:text-sm">
-                  <span className="h-1.5 w-1.5 bg-[#8C9CFF]" aria-hidden="true" />
+                <p className="mb-3 inline-flex items-center gap-2.5 border border-accent/45 bg-accent/12 px-3 py-1.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-[#F4F3EF] sm:text-sm">
+                  <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
                   <span>{eyebrow}</span>
                 </p>
               ) : (
-                <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C9CFF]">
+                <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                   {eyebrow}
                 </p>
               )}
@@ -42,7 +42,7 @@ export function SectionHeading({
             >
               <SwipeText text={title} />
             </h2>
-            <span className="font-mono text-lg font-medium tracking-widest text-[#8C9CFF] sm:text-xl">
+            <span className="font-mono text-lg font-medium tracking-widest text-accent sm:text-xl">
               / {number}
             </span>
           </div>

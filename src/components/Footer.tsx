@@ -20,7 +20,7 @@ export function Footer() {
             href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#8C9CFF]"
+            className="transition-colors hover:text-accent"
           >
             GitHub
           </a>
@@ -29,14 +29,14 @@ export function Footer() {
             href={profile.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#8C9CFF]"
+            className="transition-colors hover:text-accent"
           >
             LinkedIn
           </a>
           <span aria-hidden="true">·</span>
           <a
             href={`mailto:${profile.email}`}
-            className="transition-colors hover:text-[#8C9CFF]"
+            className="transition-colors hover:text-accent"
           >
             Email
           </a>

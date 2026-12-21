@@ -48,7 +48,7 @@ export function ContactSection() {
       className="border-b border-white/10 bg-[#101114] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C9CFF]">
+        <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
           {contactSection.indexLabel}
         </p>
 
@@ -62,7 +62,7 @@ export function ContactSection() {
               className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-[#F4F3EF] sm:text-5xl lg:text-6xl"
             >
               <SwipeText text="HAVE A" active={headingRevealed} />{' '}
-              <span className="font-editorial font-normal italic text-[#8C9CFF]">
+              <span className="font-editorial font-normal italic text-accent">
                 <SwipeText text="Project" active={headingRevealed} baseDelayMs={110} />
               </span>{' '}
               <SwipeText text="IN MIND?" active={headingRevealed} baseDelayMs={240} />
@@ -81,7 +81,7 @@ export function ContactSection() {
               <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
                 <div className="flex flex-wrap items-center justify-between gap-4 py-4">
                   <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
                     <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
                       EMAIL
                     </span>
@@ -89,7 +89,7 @@ export function ContactSection() {
                   <div className="flex items-center gap-3">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="editorial-link font-display text-base font-medium text-[#F4F3EF] hover:text-[#8C9CFF]"
+                      className="editorial-link font-display text-base font-medium text-[#F4F3EF] hover:text-accent"
                     >
                       {profile.email}
                     </a>
@@ -97,11 +97,11 @@ export function ContactSection() {
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="inline-flex h-8 items-center gap-1.5 border border-white/10 bg-[#17191F] px-2.5 font-mono text-[11px] text-[#A5A7B0] transition-colors hover:border-[#8C9CFF]/50 hover:text-[#F4F3EF]"
+                      className="inline-flex h-8 items-center gap-1.5 border border-white/10 bg-[#17191F] px-2.5 font-mono text-[11px] text-[#A5A7B0] transition-colors hover:border-accent/50 hover:text-[#F4F3EF]"
                     >
                       {copied ? (
                         <>
-                          <Check className="h-3 w-3 text-[#8C9CFF]" />
+                          <Check className="h-3 w-3 text-accent" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -116,7 +116,7 @@ export function ContactSection() {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 py-4">
                   <div className="flex items-center gap-3">
-                    <MessageCircle className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
                     <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
                       WHATSAPP
                     </span>
@@ -125,25 +125,25 @@ export function ContactSection() {
                     href={profile.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-[#8C9CFF]"
+                    className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-accent"
                   >
                     <span>Chat on WhatsApp</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
                   </a>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 py-4">
                   <div className="flex items-center gap-3">
-                    <FileText className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
                     <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
                       RESUME
                     </span>
                   </div>
                   <a
                     href={resumeMailto}
-                    className="inline-flex min-h-[40px] items-center gap-2 border border-white/15 bg-[#17191F] px-4 py-2 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:border-[#8C9CFF]/70 hover:text-[#8C9CFF]"
+                    className="inline-flex min-h-[40px] items-center gap-2 border border-white/15 bg-[#17191F] px-4 py-2 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:border-accent/70 hover:text-accent"
                   >
-                    <Mail className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
                     <span>Request Resume</span>
                   </a>
                 </div>
@@ -157,19 +157,19 @@ export function ContactSection() {
                       href={profile.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-[#8C9CFF]"
+                      className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-accent"
                     >
                       <span>LinkedIn</span>
-                      <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
                     </a>
                     <a
                       href={profile.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-[#8C9CFF]"
+                      className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-accent"
                     >
                       <span>GitHub</span>
-                      <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export function ContactSection() {
                 className="border border-white/10 bg-[#17191F] p-6 sm:p-8"
               >
                 <div className="mb-6 border-b border-white/10 pb-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8C9CFF]">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
                     FREELANCE &amp; PROJECT ENQUIRY
                   </p>
                   <p className="mt-1 font-display text-sm text-[#A5A7B0]">
@@ -206,7 +206,7 @@ export function ContactSection() {
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder="Your name or organization"
-                      className="w-full border border-white/10 bg-[#101114] px-3.5 py-2.5 text-sm text-[#F4F3EF] placeholder:text-[#A5A7B0]/50 focus:border-[#8C9CFF] focus:outline-none"
+                      className="w-full border border-white/10 bg-[#101114] px-3.5 py-2.5 text-sm text-[#F4F3EF] placeholder:text-[#A5A7B0]/50 focus:border-accent focus:outline-none"
                     />
                   </div>
 
@@ -221,7 +221,7 @@ export function ContactSection() {
                       id="enquiry-type"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="w-full border border-white/10 bg-[#101114] px-3.5 py-2.5 text-sm text-[#F4F3EF] focus:border-[#8C9CFF] focus:outline-none"
+                      className="w-full border border-white/10 bg-[#101114] px-3.5 py-2.5 text-sm text-[#F4F3EF] focus:border-accent focus:outline-none"
                     >
                       <option value="Freelance Website / Web App">
                         Freelance Website / Web App
@@ -251,14 +251,14 @@ export function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your goals, timeline, or role details..."
-                      className="w-full resize-y border border-white/10 bg-[#101114] px-3.5 py-2.5 text-sm text-[#F4F3EF] placeholder:text-[#A5A7B0]/50 focus:border-[#8C9CFF] focus:outline-none"
+                      className="w-full resize-y border border-white/10 bg-[#101114] px-3.5 py-2.5 text-sm text-[#F4F3EF] placeholder:text-[#A5A7B0]/50 focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#F4F3EF] px-5 py-3 font-display text-sm font-semibold text-[#101114] transition-colors hover:bg-[#8C9CFF]"
+                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#F4F3EF] px-5 py-3 font-display text-sm font-semibold text-[#101114] transition-colors hover:bg-accent"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>Start a Freelance Enquiry</span>

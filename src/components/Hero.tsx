@@ -24,7 +24,7 @@ export function Hero() {
           className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A5A7B0] lg:mb-14"
         >
           <span className="flex items-center gap-2.5 text-[#F4F3EF]">
-            <span className="h-1.5 w-1.5 bg-[#8C9CFF]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
             {PORTFOLIO_DATA.hero.indexLabel}
           </span>
           <span>{PORTFOLIO_DATA.profile.identity}</span>
@@ -41,7 +41,7 @@ export function Hero() {
               <span className="block">
                 <SwipeText text={PORTFOLIO_DATA.hero.headlineTop} trigger="mount" stepMs={14} />
               </span>
-              <span className="my-1 block font-editorial text-[clamp(2.85rem,7.8vw,5.9rem)] font-normal italic normal-case leading-[0.98] tracking-[-0.02em] text-[#8C9CFF] sm:pl-10 lg:pl-14">
+              <span className="my-1 block font-editorial text-[clamp(2.85rem,7.8vw,5.9rem)] font-normal italic normal-case leading-[0.98] tracking-[-0.02em] text-accent sm:pl-10 lg:pl-14">
                 <SwipeText
                   text={PORTFOLIO_DATA.hero.headlineItalic}
                   trigger="mount"
@@ -66,7 +66,7 @@ export function Hero() {
               transition={{ duration: 0.48, delay: 0.1, ease: HERO_EASE }}
               className="mt-8 border-t border-white/10 pt-7 sm:mt-10 sm:max-w-xl"
             >
-              <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[#8C9CFF]">
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-accent">
                 {PORTFOLIO_DATA.hero.leadStatement}
               </p>
               <p className="text-base leading-relaxed text-[#A5A7B0] sm:text-[17px]">
@@ -83,7 +83,7 @@ export function Hero() {
             >
               <a
                 href="#work"
-                className="inline-flex min-h-[46px] items-center gap-2.5 bg-[#F4F3EF] px-5 py-3 font-display text-sm font-semibold tracking-wide text-[#101114] transition-colors hover:bg-[#8C9CFF]"
+                className="inline-flex min-h-[46px] items-center gap-2.5 bg-[#F4F3EF] px-5 py-3 font-display text-sm font-semibold tracking-wide text-[#101114] transition-colors hover:bg-accent"
               >
                 <span>Explore My Work</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -91,10 +91,10 @@ export function Hero() {
 
               <a
                 href="#contact"
-                className="editorial-link inline-flex min-h-[46px] items-center gap-1.5 px-2 py-2 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:text-[#8C9CFF]"
+                className="editorial-link inline-flex min-h-[46px] items-center gap-1.5 px-2 py-2 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:text-accent"
               >
                 <span>Let&apos;s Work Together</span>
-                <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
               </a>
             </motion.div>
           </div>
@@ -108,14 +108,14 @@ export function Hero() {
           >
             {/* Off-frame architectural accent border behind portrait */}
             <div
-              className="pointer-events-none absolute -top-3 -right-3 hidden h-full w-full border border-[#8C9CFF]/30 sm:block"
+              className="pointer-events-none absolute -top-3 -right-3 hidden h-full w-full border border-accent/30 sm:block"
               aria-hidden="true"
             />
 
             <figure className="relative border border-white/15 bg-[#17191F] p-2.5 sm:p-3">
               {/* Top frame registration header */}
               <div className="mb-2.5 flex items-center justify-end font-mono text-[10px] uppercase tracking-[0.2em] text-[#A5A7B0]">
-                <span className="text-[#8C9CFF]">{PORTFOLIO_DATA.profile.shortLocation}</span>
+                <span className="text-accent">{PORTFOLIO_DATA.profile.shortLocation}</span>
               </div>
 
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#101114]">
@@ -139,7 +139,7 @@ export function Hero() {
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0]">
                       <span>4 : 5 RATIO</span>
-                      <span className="text-[#8C9CFF]">ASSET SLOT</span>
+                      <span className="text-accent">ASSET SLOT</span>
                     </div>
 
                     {/* Minimal architectural crosshairs */}
@@ -149,11 +149,11 @@ export function Hero() {
                           AR
                         </span>
                         <span
-                          className="absolute -top-1 -left-1 h-2 w-2 border-t border-l border-[#8C9CFF]"
+                          className="absolute -top-1 -left-1 h-2 w-2 border-t border-l border-accent"
                           aria-hidden="true"
                         />
                         <span
-                          className="absolute -right-1 -bottom-1 h-2 w-2 border-r border-b border-[#8C9CFF]"
+                          className="absolute -right-1 -bottom-1 h-2 w-2 border-r border-b border-accent"
                           aria-hidden="true"
                         />
                       </div>

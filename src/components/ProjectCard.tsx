@@ -18,7 +18,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       delay={index * 0.05}
       className={isWide ? 'lg:col-span-7' : 'lg:col-span-5'}
     >
-      <article className="group flex h-full flex-col border border-white/10 bg-[#1D2028] transition-colors duration-300 hover:border-[#8C9CFF]/45">
+      <article className="group flex h-full flex-col border border-white/10 bg-[#1D2028] transition-colors duration-300 hover:border-accent/45">
         {project.screenshotPath ? (
           <div className="editorial-grid-bg border-b border-white/10 bg-[#101114] px-5 py-6 sm:px-8 sm:py-7">
             <ProjectVisual
@@ -41,7 +41,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <div>
             {/* Card top metadata */}
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/10 pb-3 font-mono text-[11px] uppercase tracking-[0.18em]">
-              <span className="text-[#8C9CFF]">PRJ / {project.number}</span>
+              <span className="text-accent">PRJ / {project.number}</span>
               <span className="text-[#A5A7B0]">{project.category}</span>
             </div>
 
@@ -81,10 +81,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link inline-flex items-center gap-1.5 font-display text-sm font-medium text-[#F4F3EF] hover:text-[#8C9CFF]"
+                  className="editorial-link inline-flex items-center gap-1.5 font-display text-sm font-medium text-[#F4F3EF] hover:text-accent"
                 >
                   <span>Live Demo</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
                 </a>
               ) : null}
 
@@ -93,14 +93,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link inline-flex items-center gap-1.5 font-display text-sm font-medium text-[#F4F3EF] hover:text-[#8C9CFF]"
+                  className="editorial-link inline-flex items-center gap-1.5 font-display text-sm font-medium text-[#F4F3EF] hover:text-accent"
                 >
                   <span>Source Code</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
                 </a>
               ) : (
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A5A7B0]">
-                  <Lock className="h-3.5 w-3.5 text-[#8C9CFF]" aria-hidden="true" />
+                  <Lock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   <span>{project.statusNote}</span>
                 </span>
               )}
@@ -110,13 +110,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   href={PORTFOLIO_DATA.profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] uppercase tracking-wider text-[#A5A7B0] transition-colors hover:text-[#8C9CFF]"
+                  className="font-mono text-[11px] uppercase tracking-wider text-[#A5A7B0] transition-colors hover:text-accent"
                 >
                   GitHub Profile ↗
                 </a>
                 <a
                   href="#contact"
-                  className="font-mono text-[11px] uppercase tracking-wider text-[#8C9CFF] transition-colors hover:text-[#F4F3EF]"
+                  className="font-mono text-[11px] uppercase tracking-wider text-accent transition-colors hover:text-[#F4F3EF]"
                 >
                   Request Demo
                 </a>

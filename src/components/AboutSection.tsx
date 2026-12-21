@@ -22,7 +22,7 @@ export function AboutSection() {
           {/* Left: Editorial Summary & Pillars */}
           <RevealBlock className="flex flex-col justify-between border border-white/10 bg-[#17191F] p-6 sm:p-8 lg:col-span-7 lg:p-10">
             <div>
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8C9CFF]">
+              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
                 PROFILE OVERVIEW
               </p>
               <p className="font-display text-lg leading-relaxed text-[#F4F3EF] sm:text-xl sm:leading-relaxed">
@@ -34,7 +34,7 @@ export function AboutSection() {
             <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
               {pillars.map((pillar) => (
                 <div key={pillar.index}>
-                  <span className="font-mono text-[11px] text-[#8C9CFF]">
+                  <span className="font-mono text-[11px] text-accent">
                     [{pillar.index}]
                   </span>
                   <h3 className="mt-1.5 font-display text-sm font-semibold tracking-wide text-[#F4F3EF]">
@@ -53,10 +53,10 @@ export function AboutSection() {
             <div className="flex h-full flex-col justify-between border border-white/10 bg-[#1D2028] p-6 sm:p-8 lg:p-10">
               <div>
                 <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8C9CFF]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
                     EDUCATION
                   </span>
-                  <GraduationCap className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                  <GraduationCap className="h-4 w-4 text-accent" aria-hidden="true" />
                 </div>
 
                 <h3 className="font-display text-xl font-semibold leading-snug text-[#F4F3EF] sm:text-2xl">
@@ -80,7 +80,7 @@ export function AboutSection() {
                     <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0]">
                       CGPA
                     </dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-[#8C9CFF]">
+                    <dd className="mt-1 font-mono text-sm font-medium text-accent">
                       {education.cgpa}
                     </dd>
                   </div>
@@ -97,7 +97,7 @@ export function AboutSection() {
                       LOCATION
                     </dt>
                     <dd className="mt-1 flex items-center gap-1.5 font-display text-sm font-medium text-[#F4F3EF]">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8C9CFF]" aria-hidden="true" />
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                       <span>{education.location}</span>
                     </dd>
                   </div>

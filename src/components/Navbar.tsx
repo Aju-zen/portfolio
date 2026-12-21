@@ -80,7 +80,7 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           <a
             href="#home"
-            className="font-display text-base font-bold tracking-[0.14em] text-[#F4F3EF] transition-colors hover:text-[#8C9CFF]"
+            className="font-display text-base font-bold tracking-[0.14em] text-[#F4F3EF] transition-colors hover:text-accent"
           >
             {PORTFOLIO_DATA.profile.brandName}
           </a>
@@ -89,7 +89,7 @@ export function Navbar() {
             className="hidden items-center gap-2 border-l border-white/10 pl-4 font-mono text-[11px] tracking-wider text-[#A5A7B0] sm:inline-flex"
             title={PORTFOLIO_DATA.profile.availability}
           >
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#8C9CFF]" aria-hidden="true" />
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
             <span>AVAILABLE</span>
           </span>
         </div>
@@ -110,7 +110,7 @@ export function Navbar() {
                 {item.label}
                 {isActive && (
                   <span
-                    className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#8C9CFF]"
+                    className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-accent"
                     aria-hidden="true"
                   />
                 )}
@@ -126,7 +126,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center border border-white/10 bg-[#17191F] text-[#F4F3EF] transition-colors hover:border-[#8C9CFF]/60 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border border-white/10 bg-[#17191F] text-[#F4F3EF] transition-colors hover:border-accent/60 md:hidden"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -140,7 +140,7 @@ export function Navbar() {
           className="border-t border-white/10 bg-[#17191F] px-5 py-5 md:hidden"
         >
           <div className="mb-4 flex items-center gap-2 font-mono text-[11px] tracking-wider text-[#A5A7B0]">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#8C9CFF]" aria-hidden="true" />
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
             <span>{PORTFOLIO_DATA.profile.availability.toUpperCase()}</span>
           </div>
           <ul className="flex flex-col divide-y divide-white/10 border-y border-white/10">
@@ -152,7 +152,7 @@ export function Navbar() {
                     href={item.href}
                     onClick={handleNavClick}
                     className={`flex min-h-[48px] items-center justify-between py-3 font-display text-base transition-colors ${
-                      isActive ? 'text-[#8C9CFF]' : 'text-[#F4F3EF] hover:text-[#8C9CFF]'
+                      isActive ? 'text-accent' : 'text-[#F4F3EF] hover:text-accent'
                     }`}
                   >
                     <span>{item.label}</span>
