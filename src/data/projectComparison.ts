@@ -1,8 +1,4 @@
-import {
-  PORTFOLIO_DATA,
-  type ClientProject,
-  type PersonalProject,
-} from './portfolio';
+import { PORTFOLIO_DATA, type PersonalProject } from './portfolio';
 
 export type ComparisonVisualKey =
   | 'fittracker'
@@ -35,9 +31,8 @@ export interface ComparisonProject {
 
 export function getComparisonProjects(): ComparisonProject[] {
   const personalSource: readonly PersonalProject[] = PORTFOLIO_DATA.personalProjects;
-  const clientSource: readonly ClientProject[] = PORTFOLIO_DATA.clientProjects;
 
-  const personal: ComparisonProject[] = personalSource.map((project, idx) => ({
+  return personalSource.map((project, idx) => ({
     id: project.id,
     indexLabel: `0${idx + 1}`,
     kind: 'personal',
@@ -56,27 +51,4 @@ export function getComparisonProjects(): ComparisonProject[] {
       'Solo end-to-end build covering architecture, interface design, and implementation.',
     statusNote: project.statusNote,
   }));
-
-  const commercial: ComparisonProject[] = clientSource.map((project, idx) => ({
-    id: project.id,
-    indexLabel: `0${personal.length + idx + 1}`,
-    kind: 'commercial',
-    kindLabel: 'Commercial / Client Work',
-    shortTitle: project.title,
-    title: project.title,
-    category: project.category,
-    description: project.description,
-    features: project.features,
-    technologies: [],
-    visualKey: project.visualKey,
-    screenshotPath: project.screenshotPath,
-    galleryImages: project.galleryImages,
-    galleryLabel: project.galleryLabel,
-    liveUrl: project.websiteUrl,
-    contributionText:
-      'Commercial client delivery from requirements and UI implementation through live deployment.',
-    statusNote: project.deploymentNote,
-  }));
-
-  return [...personal, ...commercial];
 }

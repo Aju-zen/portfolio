@@ -130,18 +130,14 @@ export function ConceptAFileFolders({ projects }: ConceptAFileFoldersProps) {
         <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7B0]">
           <span className="inline-flex items-center gap-2">
             <span className="h-2.5 w-3.5 rounded-[2px] border border-black/30 bg-[#D7BC94]" />
-            <span>Personal Files (Kraft)</span>
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="h-2.5 w-3.5 rounded-[2px] border border-black/30 bg-[#8192A7]" />
-            <span>Commercial Files (Blue-Grey)</span>
+            <span>4 Personal Files · Click Any Folder to Open</span>
           </span>
         </div>
       </div>
 
       {/* Designer's Physical Desk Surface */}
       <div className="concept-a-desk relative overflow-hidden border border-white/10 bg-[#14161C] px-4 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-14">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
           {projects.map((project, idx) => {
             const layout = FOLDER_LAYOUTS[idx % FOLDER_LAYOUTS.length];
             const isCommercial = project.kind === 'commercial';

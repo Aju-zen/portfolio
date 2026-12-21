@@ -219,7 +219,7 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
       </div>
 
       {/* Collectible Playing Card Spread */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-7 py-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-3 lg:gap-y-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 py-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-2 lg:gap-y-10">
         {projects.map((project, idx) => {
           const theme = CARD_THEMES[project.visualKey];
 
@@ -265,7 +265,7 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
 
                     <div className="text-right">
                       <span
-                        className="inline-block rounded-sm border px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.16em]"
+                        className="inline-block rounded-sm border px-2 py-0.5 font-mono text-[8.5px] font-medium uppercase tracking-[0.14em]"
                         style={{
                           color: theme.accentHex,
                           borderColor: `${theme.accentHex}45`,
