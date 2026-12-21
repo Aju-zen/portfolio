@@ -62,7 +62,7 @@ export const PORTFOLIO_DATA = {
     location: 'Coimbatore, Tamil Nadu, India',
     shortLocation: 'Coimbatore, IN',
     email: 'ajuramesh2005@gmail.com',
-    whatsappUrl: 'https://wa.me/_ajay_ramesh',
+    whatsappUsername: '_ajay_ramesh',
     linkedinUrl: 'https://linkedin.com/in/ajay-r-958236322',
     githubUrl: 'https://github.com/Aju-zen',
     identity: 'Full-Stack Developer | Freelancer | AI Systems Enthusiast | Creative Editor',

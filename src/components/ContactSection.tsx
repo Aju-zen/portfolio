@@ -121,15 +121,9 @@ export function ContactSection() {
                       WHATSAPP
                     </span>
                   </div>
-                  <a
-                    href={profile.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-link inline-flex items-center gap-1 font-display text-base font-medium text-[#F4F3EF] hover:text-accent"
-                  >
-                    <span>Chat on WhatsApp</span>
-                    <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
-                  </a>
+                  <span className="font-mono text-base text-[#F4F3EF]">
+                    {profile.whatsappUsername}
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 py-4">
