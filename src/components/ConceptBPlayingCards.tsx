@@ -24,32 +24,32 @@ const CARD_THEMES: Record<ComparisonVisualKey, CardTheme> = {
     softBg: 'rgba(52, 211, 153, 0.10)',
     suitLabel: 'FITNESS · TRACKER',
     editionTag: '17-WK CADENCE',
-    tiltClass: 'lg:-rotate-[3deg]',
-    offsetClass: 'lg:translate-y-4',
+    tiltClass: '-rotate-[2.5deg] lg:-rotate-[3deg]',
+    offsetClass: 'translate-y-2 lg:translate-y-4',
   },
   jobconnect: {
     accentHex: '#8C9CFF',
     softBg: 'rgba(140, 156, 255, 0.11)',
     suitLabel: 'CAREER · AI',
     editionTag: 'TALENT MATRIX',
-    tiltClass: 'lg:-rotate-[1deg]',
-    offsetClass: 'lg:translate-y-0',
+    tiltClass: '-rotate-[0.8deg] lg:-rotate-[1deg]',
+    offsetClass: 'translate-y-0 lg:translate-y-0',
   },
   phishguard: {
     accentHex: '#22D3EE',
     softBg: 'rgba(34, 211, 238, 0.10)',
     suitLabel: 'CYBER · SHIELD',
     editionTag: 'URL GUARD',
-    tiltClass: 'lg:rotate-[1.2deg]',
-    offsetClass: 'lg:translate-y-0',
+    tiltClass: 'rotate-[0.8deg] lg:rotate-[1.2deg]',
+    offsetClass: 'translate-y-0 lg:translate-y-0',
   },
   showalert: {
     accentHex: '#FBBF24',
     softBg: 'rgba(251, 191, 36, 0.10)',
     suitLabel: 'CINEMA · BOT',
     editionTag: 'AUTO DISPATCH',
-    tiltClass: 'lg:rotate-[3deg]',
-    offsetClass: 'lg:translate-y-4',
+    tiltClass: 'rotate-[2.5deg] lg:rotate-[3deg]',
+    offsetClass: 'translate-y-2 lg:translate-y-4',
   },
   sneha: {
     accentHex: '#F59E0B',
@@ -240,18 +240,17 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
       </div>
 
       {/* Overlapping Side-by-Side Playing Card Stack */}
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 py-4 sm:grid-cols-2 lg:flex lg:items-stretch lg:justify-center lg:gap-0 lg:py-8">
+      <div className="mx-auto flex max-w-7xl items-stretch justify-center py-6 lg:gap-0 lg:py-8">
         {projects.map((project, idx) => {
           const theme = CARD_THEMES[project.visualKey];
           const isPulling = pullingIndex === idx;
-
           const zClass = isPulling ? 'z-40' : BASE_Z_CLASSES[idx % BASE_Z_CLASSES.length];
 
           return (
             <div
               key={project.id}
-              className={`relative transition-all duration-300 ease-out lg:w-[270px] lg:shrink-0 xl:w-[320px] ${
-                idx > 0 ? 'lg:-ml-14 xl:-ml-10' : ''
+              className={`relative h-[265px] w-[78px] shrink-0 transition-all duration-300 ease-out min-[375px]:h-[285px] min-[375px]:w-[90px] sm:h-[330px] sm:w-[136px] md:w-[165px] lg:h-auto lg:w-[270px] xl:w-[320px] ${
+                idx > 0 ? '-ml-3.5 min-[375px]:-ml-3 sm:-ml-4 lg:-ml-14 xl:-ml-10' : ''
               } ${zClass} ${theme.offsetClass} ${theme.tiltClass} hover:z-30 hover:-translate-y-6 hover:rotate-0 hover:scale-[1.03] ${
                 isPulling ? '-translate-y-10 rotate-0 scale-[1.06]' : ''
               }`}
@@ -260,11 +259,11 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
                 type="button"
                 onClick={() => handleCardSelect(idx)}
                 aria-label={`View collectible card ${project.indexLabel}: ${project.shortTitle}`}
-                className="group/card relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1A1D26] via-[#13161D] to-[#0E1015] p-3 text-left shadow-[-10px_18px_36px_rgba(0,0,0,0.62)] transition-shadow duration-300 ease-out hover:shadow-[0_28px_60px_rgba(0,0,0,0.88)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="group/card relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/15 bg-gradient-to-b from-[#1A1D26] via-[#13161D] to-[#0E1015] p-1.5 text-left shadow-[-10px_18px_36px_rgba(0,0,0,0.62)] transition-shadow duration-300 ease-out hover:shadow-[0_28px_60px_rgba(0,0,0,0.88)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:p-2 lg:rounded-2xl lg:p-3"
               >
                 {/* Hover border highlight & subtle corner sheen */}
                 <div
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
+                  className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 lg:rounded-2xl"
                   style={{
                     boxShadow: `inset 0 0 0 1px ${theme.accentHex}80, 0 0 28px ${theme.accentHex}22`,
                     background: `radial-gradient(circle at 80% 12%, ${theme.accentHex}16, transparent 52%)`,
@@ -274,96 +273,118 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
 
                 {/* Inner Playing-Card Double Frame */}
                 <div
-                  className="relative flex flex-1 flex-col justify-between rounded-xl border p-4"
+                  className="relative flex flex-1 flex-col justify-between rounded-lg border p-2 sm:p-3 lg:rounded-xl lg:p-4"
                   style={{ borderColor: `${theme.accentHex}38` }}
                 >
-                  {/* Top Corner Index & Suit Badge */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-col leading-none">
+                  {/* Mobile / Tablet Compact Stack View: Vertical Project Title Only */}
+                  <div className="flex h-full flex-col items-center justify-between py-2 lg:hidden">
+                    <span
+                      className="h-1.5 w-4 rounded-full"
+                      style={{ backgroundColor: theme.accentHex }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap font-display text-sm font-bold tracking-wide text-[#F4F3EF] min-[375px]:text-base sm:text-lg"
+                    >
+                      {project.shortTitle}
+                    </span>
+                    <span
+                      className="h-1.5 w-4 rounded-full opacity-55"
+                      style={{ backgroundColor: theme.accentHex }}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  {/* Desktop Full Card View (Unchanged) */}
+                  <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:justify-between">
+                    {/* Top Corner Index & Suit Badge */}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-col leading-none">
+                        <span
+                          className="font-display text-3xl font-bold tracking-tight"
+                          style={{ color: theme.accentHex }}
+                        >
+                          {project.indexLabel}
+                        </span>
+                        <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#A5A7B0]">
+                          {project.kind === 'commercial' ? 'CLIENT' : 'MINI'}
+                        </span>
+                      </div>
+
+                      <div className="text-right">
+                        <span
+                          className="inline-block rounded-sm border px-2 py-0.5 font-mono text-[8.5px] font-medium uppercase tracking-[0.14em]"
+                          style={{
+                            color: theme.accentHex,
+                            borderColor: `${theme.accentHex}45`,
+                            backgroundColor: theme.softBg,
+                          }}
+                        >
+                          {theme.suitLabel}
+                        </span>
+                        <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#A5A7B0]">
+                          {theme.editionTag}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Card Artwork / Screenshot Window */}
+                    <div
+                      className="my-4 aspect-[16/10] w-full overflow-hidden rounded-lg border"
+                      style={{ borderColor: `${theme.accentHex}30` }}
+                    >
+                      <CardArtwork project={project} accentHex={theme.accentHex} />
+                    </div>
+
+                    {/* Card Title, Category & Compact Tech Labels */}
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7B0]">
+                        {project.category}
+                      </p>
+                      <h3 className="mt-1 font-display text-xl font-bold leading-snug tracking-tight text-[#F4F3EF]">
+                        {project.shortTitle}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#A5A7B0]">
+                        {project.description}
+                      </p>
+
+                      {/* Compact technology / status labels */}
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                        {project.technologies.length > 0 ? (
+                          project.technologies.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded border border-white/10 bg-[#181B24] px-2 py-0.5 font-mono text-[10px] text-[#E6E5E0]"
+                            >
+                              {tech}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="rounded border border-white/10 bg-[#181B24] px-2 py-0.5 font-mono text-[10px] text-[#E6E5E0]">
+                            {project.statusNote}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Bottom Card Pip & VIEW PROJECT */}
+                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
                       <span
-                        className="font-display text-3xl font-bold tracking-tight"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-[0.18em] transition-transform duration-200 group-hover/card:translate-x-0.5"
                         style={{ color: theme.accentHex }}
+                      >
+                        <span>VIEW PROJECT</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+
+                      <span
+                        className="rotate-180 font-display text-sm font-bold leading-none opacity-65"
+                        style={{ color: theme.accentHex }}
+                        aria-hidden="true"
                       >
                         {project.indexLabel}
                       </span>
-                      <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#A5A7B0]">
-                        {project.kind === 'commercial' ? 'CLIENT' : 'MINI'}
-                      </span>
                     </div>
-
-                    <div className="text-right">
-                      <span
-                        className="inline-block rounded-sm border px-2 py-0.5 font-mono text-[8.5px] font-medium uppercase tracking-[0.14em]"
-                        style={{
-                          color: theme.accentHex,
-                          borderColor: `${theme.accentHex}45`,
-                          backgroundColor: theme.softBg,
-                        }}
-                      >
-                        {theme.suitLabel}
-                      </span>
-                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#A5A7B0]">
-                        {theme.editionTag}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Card Artwork / Screenshot Window */}
-                  <div
-                    className="my-4 aspect-[16/10] w-full overflow-hidden rounded-lg border"
-                    style={{ borderColor: `${theme.accentHex}30` }}
-                  >
-                    <CardArtwork project={project} accentHex={theme.accentHex} />
-                  </div>
-
-                  {/* Card Title, Category & Compact Tech Labels */}
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7B0]">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-1 font-display text-xl font-bold leading-snug tracking-tight text-[#F4F3EF]">
-                      {project.shortTitle}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#A5A7B0]">
-                      {project.description}
-                    </p>
-
-                    {/* Compact technology / status labels */}
-                    <div className="mt-3.5 flex flex-wrap gap-1.5">
-                      {project.technologies.length > 0 ? (
-                        project.technologies.slice(0, 4).map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded border border-white/10 bg-[#181B24] px-2 py-0.5 font-mono text-[10px] text-[#E6E5E0]"
-                          >
-                            {tech}
-                          </span>
-                        ))
-                      ) : (
-                        <span className="rounded border border-white/10 bg-[#181B24] px-2 py-0.5 font-mono text-[10px] text-[#E6E5E0]">
-                          {project.statusNote}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Bottom Card Pip & VIEW PROJECT */}
-                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                    <span
-                      className="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-[0.18em] transition-transform duration-200 group-hover/card:translate-x-0.5"
-                      style={{ color: theme.accentHex }}
-                    >
-                      <span>VIEW PROJECT</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-
-                    <span
-                      className="rotate-180 font-display text-sm font-bold leading-none opacity-65"
-                      style={{ color: theme.accentHex }}
-                      aria-hidden="true"
-                    >
-                      {project.indexLabel}
-                    </span>
                   </div>
                 </div>
               </button>
