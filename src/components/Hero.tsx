@@ -1,41 +1,13 @@
 import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolio';
-import { ResumeNoticeModal } from './ResumeNoticeModal';
+import { SwipeText } from './MotionPrimitives';
 
 const HERO_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const [portraitError, setPortraitError] = useState(false);
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
-  const [checkingResume, setCheckingResume] = useState(false);
-
-  const handleResumeDownload = async () => {
-    if (checkingResume) return;
-    setCheckingResume(true);
-    try {
-      const response = await fetch(PORTFOLIO_DATA.profile.resumePath, {
-        method: 'HEAD',
-        cache: 'no-store',
-      });
-      const contentType = response.headers.get('content-type') ?? '';
-      if (response.ok && contentType.includes('application/pdf')) {
-        const link = document.createElement('a');
-        link.href = PORTFOLIO_DATA.profile.resumePath;
-        link.download = PORTFOLIO_DATA.profile.resumeFileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      } else {
-        setResumeModalOpen(true);
-      }
-    } catch {
-      setResumeModalOpen(true);
-    } finally {
-      setCheckingResume(false);
-    }
-  };
 
   return (
     <section
@@ -62,18 +34,30 @@ export function Hero() {
         <div className="relative grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-0">
           {/* Left / Primary Editorial Typography Column */}
           <div className="relative z-20 lg:col-start-1 lg:col-end-9 lg:row-start-1 lg:pr-8">
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, ease: HERO_EASE }}
+            <h1
+              aria-label={`${PORTFOLIO_DATA.hero.headlineTop} ${PORTFOLIO_DATA.hero.headlineItalic} ${PORTFOLIO_DATA.hero.headlineBottom}`}
               className="font-display text-[clamp(2.5rem,7.2vw,5.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.035em] text-[#F4F3EF]"
             >
-              <span className="block">{PORTFOLIO_DATA.hero.headlineTop}</span>
-              <span className="my-1 block font-editorial text-[clamp(2.85rem,7.8vw,5.9rem)] font-normal italic normal-case leading-[0.98] tracking-[-0.02em] text-[#8C9CFF] sm:pl-10 lg:pl-14">
-                {PORTFOLIO_DATA.hero.headlineItalic}
+              <span className="block">
+                <SwipeText text={PORTFOLIO_DATA.hero.headlineTop} trigger="mount" stepMs={14} />
               </span>
-              <span className="block">{PORTFOLIO_DATA.hero.headlineBottom}</span>
-            </motion.h1>
+              <span className="my-1 block font-editorial text-[clamp(2.85rem,7.8vw,5.9rem)] font-normal italic normal-case leading-[0.98] tracking-[-0.02em] text-[#8C9CFF] sm:pl-10 lg:pl-14">
+                <SwipeText
+                  text={PORTFOLIO_DATA.hero.headlineItalic}
+                  trigger="mount"
+                  stepMs={14}
+                  baseDelayMs={180}
+                />
+              </span>
+              <span className="block">
+                <SwipeText
+                  text={PORTFOLIO_DATA.hero.headlineBottom}
+                  trigger="mount"
+                  stepMs={14}
+                  baseDelayMs={300}
+                />
+              </span>
+            </h1>
 
             {/* Hairline rule + Supporting Copy */}
             <motion.div
@@ -105,16 +89,6 @@ export function Hero() {
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={handleResumeDownload}
-                disabled={checkingResume}
-                className="inline-flex min-h-[46px] items-center gap-2.5 border border-white/15 bg-[#17191F] px-5 py-3 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:border-[#8C9CFF]/70 hover:text-[#8C9CFF] disabled:opacity-60"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>{checkingResume ? 'Checking PDF...' : 'Download Resume'}</span>
-              </button>
-
               <a
                 href="#contact"
                 className="editorial-link inline-flex min-h-[46px] items-center gap-1.5 px-2 py-2 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:text-[#8C9CFF]"
@@ -140,8 +114,7 @@ export function Hero() {
 
             <figure className="relative border border-white/15 bg-[#17191F] p-2.5 sm:p-3">
               {/* Top frame registration header */}
-              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#A5A7B0]">
-                <span>FIG. 01 — PORTRAIT</span>
+              <div className="mb-2.5 flex items-center justify-end font-mono text-[10px] uppercase tracking-[0.2em] text-[#A5A7B0]">
                 <span className="text-[#8C9CFF]">{PORTFOLIO_DATA.profile.shortLocation}</span>
               </div>
 
@@ -211,7 +184,6 @@ export function Hero() {
 
               <figcaption className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7B0]">
                 <span>{PORTFOLIO_DATA.profile.brandName}</span>
-                <span>2026 EDITION</span>
               </figcaption>
             </figure>
           </motion.div>
@@ -236,8 +208,6 @@ export function Hero() {
           ))}
         </motion.dl>
       </div>
-
-      <ResumeNoticeModal open={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
     </section>
   );
 }

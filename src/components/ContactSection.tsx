@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Mail, MessageCircle } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
-import { RevealBlock } from './MotionPrimitives';
+import { RevealBlock, SwipeText } from './MotionPrimitives';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 export function ContactSection() {
   const { profile, contactSection } = PORTFOLIO_DATA;
@@ -9,6 +10,13 @@ export function ContactSection() {
   const [senderName, setSenderName] = useState('');
   const [projectType, setProjectType] = useState('Freelance Website / Web App');
   const [message, setMessage] = useState('');
+  const { ref: headingRef, revealed: headingRevealed } = useRevealOnScroll<HTMLHeadingElement>();
+
+  const resumeSubject = encodeURIComponent(`Resume Request — ${profile.fullName}`);
+  const resumeBody = encodeURIComponent(
+    'Hi Ajay,\n\nI visited your portfolio and would like to request a copy of your latest resume.\n\nBest regards,'
+  );
+  const resumeMailto = `mailto:${profile.email}?subject=${resumeSubject}&body=${resumeBody}`;
 
   const handleCopyEmail = async () => {
     try {
@@ -40,25 +48,27 @@ export function ContactSection() {
       className="border-b border-white/10 bg-[#101114] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <RevealBlock>
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C9CFF]">
-            {contactSection.indexLabel}
-          </p>
+        <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C9CFF]">
+          {contactSection.indexLabel}
+        </p>
 
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Left: Heading + Direct Working Links */}
-            <div className="lg:col-span-7">
-              <h2
-                id="contact-heading"
-                className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-[#F4F3EF] sm:text-5xl lg:text-6xl"
-              >
-                HAVE A{' '}
-                <span className="font-editorial font-normal italic text-[#8C9CFF]">
-                  Project
-                </span>{' '}
-                IN MIND?
-              </h2>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left: Heading + Direct Working Links */}
+          <div className="lg:col-span-7">
+            <h2
+              ref={headingRef}
+              id="contact-heading"
+              aria-label="HAVE A Project IN MIND?"
+              className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-[#F4F3EF] sm:text-5xl lg:text-6xl"
+            >
+              <SwipeText text="HAVE A" active={headingRevealed} />{' '}
+              <span className="font-editorial font-normal italic text-[#8C9CFF]">
+                <SwipeText text="Project" active={headingRevealed} baseDelayMs={110} />
+              </span>{' '}
+              <SwipeText text="IN MIND?" active={headingRevealed} baseDelayMs={240} />
+            </h2>
 
+            <RevealBlock>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[#A5A7B0] sm:text-lg">
                 {contactSection.supportingText}
               </p>
@@ -106,21 +116,6 @@ export function ContactSection() {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 py-4">
                   <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
-                      PHONE
-                    </span>
-                  </div>
-                  <a
-                    href={profile.phoneHref}
-                    className="editorial-link font-mono text-base text-[#F4F3EF] hover:text-[#8C9CFF]"
-                  >
-                    {profile.phoneDisplay}
-                  </a>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 py-4">
-                  <div className="flex items-center gap-3">
                     <MessageCircle className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
                     <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
                       WHATSAPP
@@ -134,6 +129,22 @@ export function ContactSection() {
                   >
                     <span>Chat on WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <FileText className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#A5A7B0]">
+                      RESUME
+                    </span>
+                  </div>
+                  <a
+                    href={resumeMailto}
+                    className="inline-flex min-h-[40px] items-center gap-2 border border-white/15 bg-[#17191F] px-4 py-2 font-display text-sm font-medium text-[#F4F3EF] transition-colors hover:border-[#8C9CFF]/70 hover:text-[#8C9CFF]"
+                  >
+                    <Mail className="h-4 w-4 text-[#8C9CFF]" aria-hidden="true" />
+                    <span>Request Resume</span>
                   </a>
                 </div>
 
@@ -163,11 +174,12 @@ export function ContactSection() {
                   </div>
                 </div>
               </div>
-            </div>
+            </RevealBlock>
+          </div>
 
-            {/* Right: Functional Mailto Enquiry Brief */}
-            <div className="lg:col-span-5">
-              <form
+          {/* Right: Functional Mailto Enquiry Brief */}
+          <RevealBlock delay={0.08} className="lg:col-span-5">
+            <form
                 onSubmit={handleComposeEmail}
                 className="border border-white/10 bg-[#17191F] p-6 sm:p-8"
               >
@@ -252,9 +264,8 @@ export function ContactSection() {
                   <span>Start a Freelance Enquiry</span>
                 </button>
               </form>
-            </div>
+            </RevealBlock>
           </div>
-        </RevealBlock>
       </div>
     </section>
   );

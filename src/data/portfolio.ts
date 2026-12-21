@@ -59,17 +59,13 @@ export const PORTFOLIO_DATA = {
     location: 'Coimbatore, Tamil Nadu, India',
     shortLocation: 'Coimbatore, IN',
     email: 'ajuramesh2005@gmail.com',
-    phoneDisplay: '9965735550',
-    phoneHref: 'tel:+919965735550',
-    whatsappUrl: 'https://wa.me/919965735550',
+    whatsappUrl: 'https://wa.me/_ajay_ramesh',
     linkedinUrl: 'https://linkedin.com/in/ajay-r-958236322',
     githubUrl: 'https://github.com/Aju-zen',
     identity: 'Full-Stack Developer | Freelancer | AI Systems Enthusiast | Creative Editor',
     footerIdentity: 'Full-Stack Developer | Freelancer | Creative Developer',
     availability: 'Available for freelance & roles',
     portraitPath: assetUrl('images/Portrait1.png'),
-    resumePath: assetUrl('resume/Ajay_R_Resume.pdf'),
-    resumeFileName: 'Ajay_R_Resume.pdf',
   },
 
   hero: {

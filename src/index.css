@@ -86,3 +86,33 @@
   transform: scaleX(1);
   transform-origin: left;
 }
+
+/* GPU-composited letter-by-letter editorial swipe reveal */
+.swipe-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.04em;
+  margin: -0.08em -0.04em;
+}
+
+.swipe-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swipe-active .swipe-char {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-char {
+    opacity: 1;
+    transform: none;
+  }
+}
