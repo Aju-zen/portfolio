@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { ComparisonProject, ComparisonVisualKey } from '../data/projectComparison';
 import { ProjectPresentationModal } from './ProjectPresentationModal';
 
 interface ConceptBPlayingCardsProps {
   projects: ComparisonProject[];
 }
+
+const BASE_Z_CLASSES = ['z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'] as const;
 
 interface CardTheme {
   accentHex: string;
@@ -22,32 +24,32 @@ const CARD_THEMES: Record<ComparisonVisualKey, CardTheme> = {
     softBg: 'rgba(52, 211, 153, 0.10)',
     suitLabel: 'FITNESS · TRACKER',
     editionTag: '17-WK CADENCE',
-    tiltClass: '-rotate-[2deg]',
-    offsetClass: 'lg:translate-y-2',
+    tiltClass: 'lg:-rotate-[3deg]',
+    offsetClass: 'lg:translate-y-4',
   },
   jobconnect: {
     accentHex: '#8C9CFF',
     softBg: 'rgba(140, 156, 255, 0.11)',
     suitLabel: 'CAREER · AI',
     editionTag: 'TALENT MATRIX',
-    tiltClass: 'rotate-[1.3deg]',
-    offsetClass: 'lg:-translate-y-3',
+    tiltClass: 'lg:-rotate-[1deg]',
+    offsetClass: 'lg:translate-y-0',
   },
   phishguard: {
     accentHex: '#22D3EE',
     softBg: 'rgba(34, 211, 238, 0.10)',
     suitLabel: 'CYBER · SHIELD',
     editionTag: 'URL GUARD',
-    tiltClass: '-rotate-[1.2deg]',
-    offsetClass: 'lg:translate-y-3',
+    tiltClass: 'lg:rotate-[1.2deg]',
+    offsetClass: 'lg:translate-y-0',
   },
   showalert: {
     accentHex: '#FBBF24',
     softBg: 'rgba(251, 191, 36, 0.10)',
     suitLabel: 'CINEMA · BOT',
     editionTag: 'AUTO DISPATCH',
-    tiltClass: 'rotate-[2.1deg]',
-    offsetClass: 'lg:-translate-y-1',
+    tiltClass: 'lg:rotate-[3deg]',
+    offsetClass: 'lg:translate-y-4',
   },
   sneha: {
     accentHex: '#F59E0B',
@@ -186,8 +188,38 @@ function CardArtwork({
 
 export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [pullingIndex, setPullingIndex] = useState<number | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const selectedProject = activeIndex !== null ? projects[activeIndex] ?? null : null;
+
+  const handleCardSelect = (idx: number) => {
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      setActiveIndex(idx);
+      return;
+    }
+
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    setPullingIndex(idx);
+    timerRef.current = window.setTimeout(() => {
+      setPullingIndex(null);
+      setActiveIndex(idx);
+    }, 160);
+  };
 
   const handlePrev = () => {
     setActiveIndex((prev) =>
@@ -200,39 +232,35 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
   };
 
   return (
-    <div aria-labelledby="concept-b-label" className="relative">
-      {/* Temporary Comparison Label */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-2.5 border border-dashed border-accent/45 bg-accent/10 px-3.5 py-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          <span
-            id="concept-b-label"
-            className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent"
-          >
-            B / COLLECTIBLE PROJECT CARDS
-          </span>
-        </div>
-
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7B0]">
-          SELECT ANY CARD TO INSPECT FULL DOSSIER
+    <div className="relative">
+      <div className="mb-6 flex items-center justify-end">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A7B0]">
+          SELECT ANY CARD TO PULL OUT &amp; VIEW FULL PROJECT
         </span>
       </div>
 
-      {/* Collectible Playing Card Spread */}
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 py-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-2 lg:gap-y-10">
+      {/* Overlapping Side-by-Side Playing Card Stack */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 py-4 sm:grid-cols-2 lg:flex lg:items-stretch lg:justify-center lg:gap-0 lg:py-8">
         {projects.map((project, idx) => {
           const theme = CARD_THEMES[project.visualKey];
+          const isPulling = pullingIndex === idx;
+
+          const zClass = isPulling ? 'z-40' : BASE_Z_CLASSES[idx % BASE_Z_CLASSES.length];
 
           return (
             <div
               key={project.id}
-              className={`relative transition-transform duration-300 ${theme.offsetClass} ${theme.tiltClass} hover:z-30 hover:rotate-0 lg:-mx-1`}
+              className={`relative transition-all duration-300 ease-out lg:w-[270px] lg:shrink-0 xl:w-[320px] ${
+                idx > 0 ? 'lg:-ml-14 xl:-ml-10' : ''
+              } ${zClass} ${theme.offsetClass} ${theme.tiltClass} hover:z-30 hover:-translate-y-6 hover:rotate-0 hover:scale-[1.03] ${
+                isPulling ? '-translate-y-10 rotate-0 scale-[1.06]' : ''
+              }`}
             >
               <button
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => handleCardSelect(idx)}
                 aria-label={`View collectible card ${project.indexLabel}: ${project.shortTitle}`}
-                className="group/card relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1A1D26] via-[#13161D] to-[#0E1015] p-3 text-left shadow-[0_18px_40px_rgba(0,0,0,0.58)] transition-all duration-300 ease-out hover:-translate-y-3 hover:scale-[1.015] hover:shadow-[0_28px_60px_rgba(0,0,0,0.82)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="group/card relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1A1D26] via-[#13161D] to-[#0E1015] p-3 text-left shadow-[-10px_18px_36px_rgba(0,0,0,0.62)] transition-shadow duration-300 ease-out hover:shadow-[0_28px_60px_rgba(0,0,0,0.88)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 {/* Hover border highlight & subtle corner sheen */}
                 <div
@@ -351,7 +379,6 @@ export function ConceptBPlayingCards({ projects }: ConceptBPlayingCardsProps) {
         onNext={handleNext}
         currentPosition={activeIndex ?? undefined}
         totalCount={projects.length}
-        sourceLabel="COLLECTIBLE CARD"
       />
     </div>
   );

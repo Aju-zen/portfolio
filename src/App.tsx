@@ -2,7 +2,6 @@ import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { CertificationRow } from './components/CertificationRow';
 import { ClientWorkCard } from './components/ClientWorkCard';
-import { ConceptAFileFolders } from './components/ConceptAFileFolders';
 import { ConceptBPlayingCards } from './components/ConceptBPlayingCards';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -100,23 +99,6 @@ export function App() {
                 />
               </div>
 
-              {/* CONCEPT A — Physical File Folders */}
-              <ConceptAFileFolders projects={comparisonProjects} />
-
-              {/* Clear Visual Divider Between Temporary Comparison Concepts */}
-              <div
-                role="separator"
-                aria-label="Divider between Concept A and Concept B"
-                className="my-16 flex items-center gap-4 sm:my-20 lg:my-24"
-              >
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-white/20" />
-                <span className="border border-white/15 bg-[#17191F] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A5A7B0]">
-                  DESIGN COMPARISON · A vs B
-                </span>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/20 to-white/20" />
-              </div>
-
-              {/* CONCEPT B — Collectible Playing Cards */}
               <ConceptBPlayingCards projects={comparisonProjects} />
             </div>
           </section>
